@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Aarti aur Hanuman Chalisa ke poore bol — Hindi (Devanagari) aur English transliteration me. Ganesh, Lakshmi, Hanuman, Durga, Shiv, Saraswati, Ram, Krishna Aarti. Bina sign-up, saaf reading view.">
+<link rel="icon" href="data:,">
+<title>Aarti Chalisa Lyrics — आरती और चालीसा | Hindi + English | By Mahesh Kumar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9F0; --bg2:#FFF3DF; --card:#FFFFFF; --ink:#2B1A0E; --ink2:#6B4A2F; --muted:#8A6D52;
+  --line:#F0DFC4; --accent:#9A3412; --accent2:#C2410C; --saffron:#D97706; --saffron-soft:#FEF3C7;
+  --chip:#FFF; --chip-on:#9A3412; --shadow:0 2px 14px rgba(154,52,18,.08);
+  --lyric-size:20px; --radius:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#171008; --bg2:#1F150A; --card:#241A10; --ink:#F7EAD3; --ink2:#D9B98F; --muted:#A98F6D;
+    --line:#3A2A18; --accent:#FDBA74; --accent2:#FB923C; --saffron:#F59E0B; --saffron-soft:#33230B;
+    --chip:#241A10; --chip-on:#7C2D12; --shadow:0 2px 14px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Devanagari",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;min-height:44px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 56px}
+
+/* Header */
+.hero{padding:28px 0 8px;text-align:center}
+.om{font-family:"Noto Serif Devanagari",serif;font-size:30px;color:var(--saffron);line-height:1}
+.hero h1{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif;font-size:clamp(28px,6vw,40px);margin:8px 0 4px;font-weight:700;line-height:1.2}
+.hero h1 .en{display:block;font-size:.52em;font-weight:600;color:var(--accent);letter-spacing:.01em;margin-top:4px}
+.hero p{color:var(--ink2);max-width:560px;margin:8px auto 0;font-size:15.5px}
+.flame{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.flame span{width:7px;height:7px;border-radius:50%;background:var(--saffron);opacity:.35}
+.flame span:nth-child(3){opacity:1;width:9px;height:9px}
+.flame span:nth-child(2),.flame span:nth-child(4){opacity:.65}
+
+/* Controls */
+.controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:18px}
+.controls-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.seg{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:6px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#FFF7ED}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed="true"]{color:#1F150A}}
+.fsize{display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px 8px;box-shadow:var(--shadow)}
+.fsize button{border:0;background:var(--saffron-soft);color:var(--accent);width:38px;height:38px;min-height:38px;border-radius:50%;cursor:pointer;font-weight:700;font-size:16px;line-height:1}
+.fsize output{font-size:13px;color:var(--ink2);min-width:38px;text-align:center;font-weight:600}
+.btn{border:1.5px solid var(--accent);background:var(--accent);color:#FFF7ED;border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:7px;box-shadow:var(--shadow)}
+.btn.ghost{background:var(--card);color:var(--accent)}
+@media (prefers-color-scheme:dark){.btn{color:#1F150A}.btn.ghost{color:var(--accent)}}
+.btn:active{transform:scale(.98)}
+.search{width:100%;margin-top:8px}
+.search input{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--saffron)}
+
+/* Selector grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 6px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+.pick{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px 10px 12px;text-align:center;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);width:100%}
+.pick:hover{border-color:var(--saffron)}
+.pick[aria-pressed="true"]{border-color:var(--accent);background:var(--saffron-soft);outline:2px solid var(--accent);outline-offset:-1px}
+.pick .dev{font-size:26px;line-height:1.1}
+.pick .nm-hi{font-family:"Noto Serif Devanagari",serif;font-weight:700;font-size:16.5px;display:block;margin-top:5px}
+.pick .nm-en{font-size:12.5px;color:var(--muted);display:block}
+.pick .tag{font-size:11px;color:var(--accent2);font-weight:700;display:block;margin-top:3px;letter-spacing:.02em}
+.pick.hide{display:none}
+.noresults{display:none;text-align:center;color:var(--muted);padding:14px;font-size:14.5px}
+.noresults.show{display:block}
+
+/* Reading pane */
+.reader{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(20px,5vw,44px);margin-top:18px}
+.reader-head{text-align:center;border-bottom:1px dashed var(--line);padding-bottom:16px;margin-bottom:8px}
+.reader-head .dev{font-size:40px}
+.reader-head h2{font-family:"Noto Serif Devanagari",serif;font-size:clamp(24px,5vw,32px);margin:6px 0 2px;line-height:1.25}
+.reader-head .en-title{color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.02em}
+.reader-head .when{color:var(--ink2);font-size:14px;margin-top:8px;max-width:520px;margin-left:auto;margin-right:auto}
+.verse{padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.verse:last-of-type{border-bottom:0}
+.verse .refrain{display:inline-block;font-size:11px;font-weight:700;color:var(--accent2);background:var(--saffron-soft);border-radius:999px;padding:2px 9px;margin-bottom:5px;letter-spacing:.03em}
+.hi{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif;font-size:var(--lyric-size);line-height:1.95;font-weight:500}
+.en{font-size:calc(var(--lyric-size) * .82);line-height:1.75;color:var(--ink2);margin-top:5px}
+.mode-hi .en{display:none}
+.mode-en .hi{display:none}
+.mode-en .en{color:var(--ink);font-size:var(--lyric-size)}
+.endmark{text-align:center;color:var(--saffron);font-family:"Noto Serif Devanagari",serif;font-size:18px;padding:14px 0 2px}
+.reader-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:22px;line-height:1.6}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-height:1.7}
+.foot b{color:var(--ink2)}
+
+/* Print */
+.print-all{display:none}
+@media print{
+  .controls,.grid,.hero p,.reader-actions,.note,.search,.foot .no-print{display:none!important}
+  body{background:#fff;color:#000}
+  .reader{box-shadow:none;border:0;padding:0}
+  .wrap{max-width:100%;padding:0}
+  .print-all{display:block}
+  .verse{break-inside:avoid}
+  .en{color:#333}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="om" aria-hidden="true">॥ ॐ ॥</div>
+    <h1>आरती और चालीसा संग्रह<span class="en">AARTI &amp; CHALISA LYRICS</span></h1>
+    <p>8 प्रसिद्ध आरतियाँ और श्री हनुमान चालीसा — पूरे बोल <b>हिंदी (देवनागरी)</b> और <b>English transliteration</b> में। नीचे से चुनें, आराम से पढ़ें या प्रिंट करें। कोई sign-up नहीं।</p>
+    <div class="flame" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  </header>
+
+  <div class="controls" role="region" aria-label="Reading controls">
+    <div class="controls-row">
+      <div class="seg" role="group" aria-label="Script / भाषा चुनें">
+        <button type="button" data-mode="both" aria-pressed="true">हिंदी + English</button>
+        <button type="button" data-mode="hi" aria-pressed="false">सिर्फ़ हिंदी</button>
+        <button type="button" data-mode="en" aria-pressed="false">Only English</button>
+      </div>
+      <div class="fsize" aria-label="Font size / अक्षर का आकार">
+        <button type="button" id="fsDown" aria-label="Font chhota karein">A−</button>
+        <output id="fsOut" for="fsDown fsUp">20px</output>
+        <button type="button" id="fsUp" aria-label="Font bada karein">A+</button>
+      </div>
+      <button type="button" class="btn" id="printBtn">🖨️ Print / प्रिंट करें</button>
+    </div>
+    <div class="search">
+      <input type="search" id="q" placeholder="🔍  खोजें — जैसे Ganesh, लक्ष्मी, Hanuman Chalisa…" aria-label="Aarti khojein">
+    </div>
+  </div>
+
+  <nav class="grid" id="grid" aria-label="Aarti chunein"></nav>
+  <p class="noresults" id="noRes">Kuch nahi mila — spelling check karke phir try karein.</p>
+
+  <main class="reader mode-both" id="reader" aria-live="polite"></main>
+
+  <p class="note">Ye sab <b>paramparik (traditional) bol</b> hain jo sadiyon se mandiron aur gharon me gaaye jaate hain — public domain me hain. Alag-alag jagah par 1–2 panktiyon me mamuli antar mil sakta hai.</p>
+
+  <footer class="foot">
+    <b>कैसे पढ़ें:</b> ऊपर से आरती चुनें → भाषा (हिंदी / English / dono) badlein → A− / A+ se akshar bade-chhote karein → Print button se safai se print ya PDF bana lein.<br>
+    <span class="no-print">🪔 रोज़ सुबह-शाम ki aarti ke liye is page ko bookmark kar lein.</span>
+  </footer>
+</div>
+
+<script>
+"use strict";
+var DATA = [];
+
+/* ============ 1. GANESH AARTI ============ */
+DATA.push({
+  id:"ganesh", dev:"🐘", hiTitle:"श्री गणेश आरती", enTitle:"GANESH AARTI — Jai Ganesh Deva",
+  tag:"हर पूजा में सबसे पहले",
+  when:"Har shubh kaam aur puja ki shuruaat me sabse pehle Bhagwan Ganesh ki aarti gaayi jaati hai — Ganesh Chaturthi par vishesh roop se.",
+  verses:[
+    {r:1, hi:["जय गणेश जय गणेश, जय गणेश देवा।","माता जाकी पार्वती, पिता महादेवा॥"], en:["Jai Ganesh Jai Ganesh, Jai Ganesh Deva.","Mata jaaki Parvati, Pita Mahadeva."]},
+    {hi:["एक दंत दयावंत, चार भुजा धारी।","माथे सिंदूर सोहे, मूसे की सवारी॥"], en:["Ek dant dayavant, chaar bhuja dhaari.","Maathe sindoor sohe, moose ki savaari."]},
+    {r:1, hi:["जय गणेश जय गणेश, जय गणेश देवा।","माता जाकी पार्वती, पिता महादेवा॥"], en:["Jai Ganesh Jai Ganesh, Jai Ganesh Deva.","Mata jaaki Parvati, Pita Mahadeva."]},
+    {hi:["पान चढ़े फूल चढ़े, और चढ़े मेवा।","लड्डुअन का भोग लगे, संत करें सेवा॥"], en:["Paan chadhe phool chadhe, aur chadhe meva.","Ladduan ka bhog lage, sant karein seva."]},
+    {r:1, hi:["जय गणेश जय गणेश, जय गणेश देवा।","माता जाकी पार्वती, पिता महादेवा॥"], en:["Jai Ganesh Jai Ganesh, Jai Ganesh Deva.","Mata jaaki Parvati, Pita Mahadeva."]},
+    {hi:["अंधन को आँख देत, कोढ़िन को काया।","बाँझन को पुत्र देत, निर्धन को माया॥"], en:["Andhan ko aankh det, kodhin ko kaaya.","Baanjhan ko putra det, nirdhan ko maaya."]},
+    {r:1, hi:["जय गणेश जय गणेश, जय गणेश देवा।","माता जाकी पार्वती, पिता महादेवा॥"], en:["Jai Ganesh Jai Ganesh, Jai Ganesh Deva.","Mata jaaki Parvati, Pita Mahadeva."]},
+    {hi:["सूर श्याम शरण आए, सफल कीजे सेवा।","माता जाकी पार्वती, पिता महादेवा॥"], en:["Soor Shyam sharan aaye, saphal keeje seva.","Mata jaaki Parvati, Pita Mahadeva."]},
+    {r:1, hi:["जय गणेश जय गणेश, जय गणेश देवा।","माता जाकी पार्वती, पिता महादेवा॥"], en:["Jai Ganesh Jai Ganesh, Jai Ganesh Deva.","Mata jaaki Parvati, Pita Mahadeva."]},
+    {hi:["दीनन की लाज रखो, शम्भु सुतकारी।","कामना को पूर्ण करो, जाऊँ बलिहारी॥"], en:["Deenan ki laaj rakho, Shambhu sutkaari.","Kaamna ko poorna karo, jaaoon balihaari."]},
+    {r:1, hi:["जय गणेश जय गणेश, जय गणेश देवा।","माता जाकी पार्वती, पिता महादेवा॥"], en:["Jai Ganesh Jai Ganesh, Jai Ganesh Deva.","Mata jaaki Parvati, Pita Mahadeva."]}
+  ]
+});
+
+/* ============ 2. LAKSHMI AARTI ============ */
+DATA.push({
+  id:"lakshmi", dev:"🪷", hiTitle:"श्री लक्ष्मी आरती", enTitle:"LAKSHMI AARTI — Om Jai Lakshmi Mata",
+  tag:"Diwali • Dhanteras • शुक्रवार",
+  when:"Diwali, Dhanteras aur har Shukravar ko Maa Lakshmi ki aarti gaayi jaati hai — dhan, sukh aur samriddhi ke liye.",
+  verses:[
+    {r:1, hi:["ॐ जय लक्ष्मी माता, मैया जय लक्ष्मी माता।","तुमको निशिदिन सेवत, हरि विष्णु विधाता॥ ॐ जय लक्ष्मी माता॥"], en:["Om Jai Lakshmi Mata, Maiya Jai Lakshmi Mata.","Tumko nishidin sevat, Hari Vishnu Vidhaata. Om Jai Lakshmi Mata."]},
+    {hi:["उमा, रमा, ब्रह्माणी, तुम ही जग-माता।","सूर्य-चन्द्रमा ध्यावत, नारद ऋषि गाता॥ ॐ जय लक्ष्मी माता॥"], en:["Uma, Rama, Brahmaani, tum hi jag-Mata.","Soorya-Chandrama dhyaavat, Naarad Rishi gaata. Om Jai Lakshmi Mata."]},
+    {hi:["दुर्गा रूप निरंजनी, सुख सम्पत्ति दाता।","जो कोई तुमको ध्यावत, ऋद्धि-सिद्धि धन पाता॥ ॐ जय लक्ष्मी माता॥"], en:["Durga roop niranjani, sukh sampatti daata.","Jo koi tumko dhyaavat, riddhi-siddhi dhan paata. Om Jai Lakshmi Mata."]},
+    {hi:["तुम पाताल-निवासिनि, तुम ही शुभदाता।","कर्म-प्रभाव-प्रकाशिनी, भवनिधि की त्राता॥ ॐ जय लक्ष्मी माता॥"], en:["Tum Paataal-nivaasini, tum hi shubhdaata.","Karm-prabhaav-prakaashini, bhavnidhi ki traata. Om Jai Lakshmi Mata."]},
+    {hi:["जिस घर में तुम रहतीं, सब सद्गुण आता।","सब सम्भव हो जाता, मन नहीं घबराता॥ ॐ जय लक्ष्मी माता॥"], en:["Jis ghar mein tum rehti, sab sadgun aata.","Sab sambhav ho jaata, man nahi ghabraata. Om Jai Lakshmi Mata."]},
+    {hi:["तुम बिन यज्ञ न होते, वस्त्र न कोई पाता।","खान-पान का वैभव, सब तुमसे आता॥ ॐ जय लक्ष्मी माता॥"], en:["Tum bin yagya na hote, vastra na koi paata.","Khaan-paan ka vaibhav, sab tumse aata. Om Jai Lakshmi Mata."]},
+    {hi:["शुभ-गुण मन्दिर सुन्दर, क्षीरोदधि-जाता।","रत्न चतुर्दश तुम बिन, कोई नहीं पाता॥ ॐ जय लक्ष्मी माता॥"], en:["Shubh-gun mandir sundar, Ksheerodadhi-jaata.","Ratna chaturdash tum bin, koi nahi paata. Om Jai Lakshmi Mata."]},
+    {hi:["महालक्ष्मी जी की आरती, जो कोई नर गाता।","उर आनन्द समाता, पाप उतर जाता॥ ॐ जय लक्ष्मी माता॥"], en:["MahaLakshmi ji ki aarti, jo koi nar gaata.","Ur aanand samaata, paap utar jaata. Om Jai Lakshmi Mata."]}
+  ]
+});
+
+/* ============ 3. HANUMAN AARTI ============ */
+DATA.push({
+  id:"hanuman-aarti", dev:"🙏", hiTitle:"श्री हनुमान आरती", enTitle:"HANUMAN AARTI — Aarti Kije Hanuman Lala Ki",
+  tag:"मंगलवार • शनिवार",
+  when:"Mangalvar aur Shanivar ko Hanuman ji ki aarti gaayi jaati hai. Chalisa ke baad aarti karna paramparik hai.",
+  verses:[
+    {r:1, hi:["आरती कीजै हनुमान लला की, दुष्ट दलन रघुनाथ कला की॥"], en:["Aarti keejai Hanuman Lala ki, dusht dalan Raghunath kala ki."]},
+    {hi:["जाके बल से गिरिवर काँपे, रोग दोष जाके निकट न झाँके।","अंजनी पुत्र महा बलदायी, संतन के प्रभु सदा सहायी॥"], en:["Jaake bal se girivar kaanpe, rog dosh jaake nikat na jhaanke.","Anjani putra maha baldaayi, santan ke Prabhu sada sahaayi."]},
+    {r:1, hi:["आरती कीजै हनुमान लला की, दुष्ट दलन रघुनाथ कला की॥"], en:["Aarti keejai Hanuman Lala ki, dusht dalan Raghunath kala ki."]},
+    {hi:["दे बीरा रघुनाथ पठाए, लंका जारि सिया सुधि लाए।","लंका सो कोट समुद्र-सी खाई, जात पवनसुत बार न लाई॥"], en:["De beera Raghunath pathaaye, Lanka jaari Siya sudhi laaye.","Lanka so kot samudra-si khaai, jaat Pavansut baar na laai."]},
+    {r:1, hi:["आरती कीजै हनुमान लला की, दुष्ट दलन रघुनाथ कला की॥"], en:["Aarti keejai Hanuman Lala ki, dusht dalan Raghunath kala ki."]},
+    {hi:["लंका जारि असुर संहारे, सियारामजी के काज सँवारे।","लक्ष्मण-मूर्छित पड़े सकारे, आनि संजीवन प्राण उबारे॥"], en:["Lanka jaari asur sanhaare, Siyaramji ke kaaj sanvaare.","Lakshman-moorshchit pade sakaare, aani sanjeevan praan ubaare."]},
+    {r:1, hi:["आरती कीजै हनुमान लला की, दुष्ट दलन रघुनाथ कला की॥"], en:["Aarti keejai Hanuman Lala ki, dusht dalan Raghunath kala ki."]},
+    {hi:["पैठि पताल तोरि जम-कारे, अहिरावण की भुजा उखारे।","बाएँ भुजा असुरदल मारे, दाहिने भुजा संतजन तारे॥"], en:["Paithi pataal tori jam-kaare, Ahiraavan ki bhuja ukhaare.","Baayein bhuja asurdal maare, daahine bhuja santjan taare."]},
+    {r:1, hi:["आरती कीजै हनुमान लला की, दुष्ट दलन रघुनाथ कला की॥"], en:["Aarti keejai Hanuman Lala ki, dusht dalan Raghunath kala ki."]},
+    {hi:["सुर नर मुनि आरती उतारें, जय जय जय हनुमान उचारें।","कंचन थार कपूर लौ छाई, आरती करत अंजनी माई॥"], en:["Sur nar muni aarti utaarein, Jai Jai Jai Hanuman uchaarein.","Kanchan thaar kapoor lau chhaai, aarti karat Anjani Maai."]},
+    {r:1, hi:["आरती कीजै हनुमान लला की, दुष्ट दलन रघुनाथ कला की॥"], en:["Aarti keejai Hanuman Lala ki, dusht dalan Raghunath kala ki."]},
+    {hi:["जो हनुमान जी की आरती गावै, बसि बैकुण्ठ परम पद पावै॥"], en:["Jo Hanuman ji ki aarti gaavai, basi Baikunth param pad paavai."]},
+    {r:1, hi:["आरती कीजै हनुमान लला की, दुष्ट दलन रघुनाथ कला की॥"], en:["Aarti keejai Hanuman Lala ki, dusht dalan Raghunath kala ki."]}
+  ]
+});
+
+/* ============ 4. DURGA AARTI ============ */
+DATA.push({
+  id:"durga", dev:"🔱", hiTitle:"श्री दुर्गा आरती", enTitle:"DURGA AARTI — Jai Ambe Gauri",
+  tag:"Navratri • रोज़ की आरती",
+  when:"Navratri me roz aur saal bhar Maa Durga ki puja ke baad ye aarti gaayi jaati hai — sabse prasiddh Durga aarti yahi hai.",
+  verses:[
+    {r:1, hi:["जय अम्बे गौरी, मैया जय श्यामा गौरी।","तुमको निशिदिन ध्यावत, हरि ब्रह्मा शिवरी॥ ॐ जय अम्बे गौरी॥"], en:["Jai Ambe Gauri, Maiya Jai Shyama Gauri.","Tumko nishidin dhyaavat, Hari Brahma Shivri. Om Jai Ambe Gauri."]},
+    {hi:["माँग सिन्दूर विराजत, टीको मृगमद को।","उज्ज्वल से दोउ नैना, चन्द्रवदन नीको॥ ॐ जय अम्बे गौरी॥"], en:["Maang sindoor viraajat, teeko mrigmad ko.","Ujjwal se dou naina, chandravadan neeko. Om Jai Ambe Gauri."]},
+    {hi:["कनक समान कलेवर, रक्ताम्बर राजै।","रक्तपुष्प गल माला, कण्ठन पर साजै॥ ॐ जय अम्बे गौरी॥"], en:["Kanak samaan kalevar, raktaambar raajai.","Raktpushp gal maala, kanthan par saajai. Om Jai Ambe Gauri."]},
+    {hi:["केहरि वाहन राजत, खड्ग खप्पर धारी।","सुर-नर-मुनिजन सेवत, तिनके दुखहारी॥ ॐ जय अम्बे गौरी॥"], en:["Kehari vaahan raajat, khadg khappar dhaari.","Sur-nar-munijan sevat, tinke dukhhaari. Om Jai Ambe Gauri."]},
+    {hi:["कानन कुण्डल शोभित, नासाग्रे मोती।","कोटिक चन्द्र दिवाकर, सम राजत ज्योती॥ ॐ जय अम्बे गौरी॥"], en:["Kaanan kundal shobhit, naasaagre moti.","Kotik chandra divaakar, sam raajat jyoti. Om Jai Ambe Gauri."]},
+    {hi:["शुम्भ-निशुम्भ बिदारे, महिषासुर घाती।","धूम्र विलोचन नैना, निशिदिन मदमाती॥ ॐ जय अम्बे गौरी॥"], en:["Shumbh-Nishumbh bidaare, Mahishasur ghaati.","Dhoomra vilochan naina, nishidin madmaati. Om Jai Ambe Gauri."]},
+    {hi:["चण्ड-मुण्ड संहारे, शोणित बीज हरे।","मधु-कैटभ दोउ मारे, सुर भयहीन करे॥ ॐ जय अम्बे गौरी॥"], en:["Chand-Mund sanhaare, shonit beej hare.","Madhu-Kaitabh dou maare, sur bhayheen kare. Om Jai Ambe Gauri."]},
+    {hi:["ब्रह्माणी, रुद्राणी, तुम कमला रानी।","आगम निगम बखानी, तुम शिव पटरानी॥ ॐ जय अम्बे गौरी॥"], en:["Brahmaani, Rudraani, tum Kamla Rani.","Aagam nigam bakhaani, tum Shiv patraani. Om Jai Ambe Gauri."]},
+    {hi:["चौंसठ योगिनी गावत, नृत्य करत भैरुँ।","बाजत ताल मृदंगा, अरु बाजत डमरू॥ ॐ जय अम्बे गौरी॥"], en:["Chaunsath Yogini gaavat, nritya karat Bhairun.","Baajat taal mridanga, aru baajat damru. Om Jai Ambe Gauri."]},
+    {hi:["तुम ही जग की माता, तुम ही हो भरता।","भक्तन की दुख हरता, सुख सम्पति करता॥ ॐ जय अम्बे गौरी॥"], en:["Tum hi jag ki Mata, tum hi ho bharta.","Bhaktan ki dukh harta, sukh sampati karta. Om Jai Ambe Gauri."]},
+    {hi:["भुजा चार अति शोभित, वर मुद्रा धारी।","मनवांछित फल पावत, सेवत नर नारी॥ ॐ जय अम्बे गौरी॥"], en:["Bhuja chaar ati shobhit, var mudra dhaari.","Manvaanchhit phal paavat, sevat nar naari. Om Jai Ambe Gauri."]},
+    {hi:["कंचन थाल विराजत, अगर कपूर बाती।","श्रीमालकेतु में राजत, कोटि रतन ज्योती॥ ॐ जय अम्बे गौरी॥"], en:["Kanchan thaal viraajat, agar kapoor baati.","Shri Maalketu mein raajat, koti ratan jyoti. Om Jai Ambe Gauri."]},
+    {hi:["श्री अम्बेजी की आरती, जो कोइ नर गावे।","कहत शिवानन्द स्वामी, सुख-सम्पति पावे॥ ॐ जय अम्बे गौरी॥"], en:["Shri Ambeji ki aarti, jo koi nar gaave.","Kahat Shivaanand Swami, sukh-sampati paave. Om Jai Ambe Gauri."]}
+  ]
+});
+
+/* ============ 5. SHIV AARTI ============ */
+DATA.push({
+  id:"shiv", dev:"🌙", hiTitle:"श्री शिव आरती", enTitle:"SHIV AARTI — Om Jai Shiv Omkara",
+  tag:"Mahashivratri • सोमवार",
+  when:"Mahashivratri aur har Somvar ko Bhagwan Shiv ki ye aarti gaayi jaati hai. Shiv-Parvati dono ki mahima isme hai.",
+  verses:[
+    {r:1, hi:["ॐ जय शिव ओंकारा, स्वामी जय शिव ओंकारा।","ब्रह्मा, विष्णु, सदाशिव, अर्द्धांगी धारा॥ ॐ जय शिव ओंकारा॥"], en:["Om Jai Shiv Omkara, Swami Jai Shiv Omkara.","Brahma, Vishnu, SadaShiv, ardhaangi dhaara. Om Jai Shiv Omkara."]},
+    {hi:["एकानन चतुरानन पंचानन राजे।","हंसासन गरूड़ासन वृषवाहन साजे॥ ॐ जय शिव ओंकारा॥"], en:["Ekaanan chaturaaran panchaanan raaje.","Hansaasan Garudaasan Vrishvaahan saaje. Om Jai Shiv Omkara."]},
+    {hi:["दो भुज चार चतुर्भुज दसभुज अति सोहे।","त्रिगुण रूप निरखते त्रिभुवन जन मोहे॥ ॐ जय शिव ओंकारा॥"], en:["Do bhuj chaar chaturbhuj dasbhuj ati sohe.","Trigun roop nirakhte Tribhuvan jan mohe. Om Jai Shiv Omkara."]},
+    {hi:["अक्षमाला वनमाला मुण्डमाला धारी।","त्रिपुरारी कंसारी कर माला धारी॥ ॐ जय शिव ओंकारा॥"], en:["Akshmaala vanmaala mundmaala dhaari.","Tripuraari Kansaari kar maala dhaari. Om Jai Shiv Omkara."]},
+    {hi:["श्वेताम्बर पीताम्बर बाघम्बर अंगे।","सनकादिक गरुणादिक भूतादिक संगे॥ ॐ जय शिव ओंकारा॥"], en:["Shwetaambar peetaambar baaghaambar ange.","Sanakaadik Garunaadik bhootaadik sange. Om Jai Shiv Omkara."]},
+    {hi:["कर के मध्य कमण्डलु चक्र त्रिशूलधारी।","सुखकारी दुखहारी जगपालन कारी॥ ॐ जय शिव ओंकारा॥"], en:["Kar ke madhya kamandalu chakra trishool dhaari.","Sukhkaari dukhhaari jagpaalan kaari. Om Jai Shiv Omkara."]},
+    {hi:["ब्रह्मा विष्णु सदाशिव जानत अविवेका।","प्रणवाक्षर मध्ये ये तीनों एका॥ ॐ जय शिव ओंकारा॥"], en:["Brahma Vishnu SadaShiv jaanat aviveka.","Pranavaakshar madhye ye teenon eka. Om Jai Shiv Omkara."]},
+    {hi:["लक्ष्मी व सावित्री पार्वती संगा।","पार्वती अर्द्धांगी, शिवलहरी गंगा॥ ॐ जय शिव ओंकारा॥"], en:["Lakshmi va Saavitri Parvati sanga.","Parvati ardhaangi, Shivlehri Ganga. Om Jai Shiv Omkara."]},
+    {hi:["पर्वत सोहें पार्वती, शंकर कैलासा।","भांग धतूर का भोजन, भस्मी में वासा॥ ॐ जय शिव ओंकारा॥"], en:["Parvat sohein Parvati, Shankar Kailaasa.","Bhaang dhatoor ka bhojan, bhasmi mein vaasa. Om Jai Shiv Omkara."]},
+    {hi:["जटा में गंग बहत है, गल मुण्डन माला।","शेष नाग लिपटावत, ओढ़त मृगछाला॥ ॐ जय शिव ओंकारा॥"], en:["Jata mein Gang bahat hai, gal mundan maala.","Shesh Naag liptaavat, odhat mrigchhaala. Om Jai Shiv Omkara."]},
+    {hi:["काशी में विराजे विश्वनाथ, नन्दी ब्रह्मचारी।","नित उठ दर्शन पावत, महिमा अति भारी॥ ॐ जय शिव ओंकारा॥"], en:["Kaashi mein viraaje Vishvanaath, Nandi Brahmachaari.","Nit uth darshan paavat, mahima ati bhaari. Om Jai Shiv Omkara."]},
+    {hi:["त्रिगुणस्वामी जी की आरती जो कोइ नर गावे।","कहत शिवानन्द स्वामी, मनवांछित फल पावे॥ ॐ जय शिव ओंकारा॥"], en:["TrigunSwami ji ki aarti jo koi nar gaave.","Kahat Shivaanand Swami, manvaanchhit phal paave. Om Jai Shiv Omkara."]}
+  ]
+});
+
+/* ============ 6. SARASWATI AARTI ============ */
+DATA.push({
+  id:"saraswati", dev:"📖", hiTitle:"श्री सरस्वती आरती", enTitle:"SARASWATI AARTI — Jai Saraswati Mata",
+  tag:"Vasant Panchami • विद्यार्थी",
+  when:"Vasant Panchami par aur padhai ki shuruaat me Maa Saraswati ki aarti gaayi jaati hai — vidya aur gyaan ki devi.",
+  verses:[
+    {r:1, hi:["जय सरस्वती माता, मैया जय सरस्वती माता।","सदगुण वैभव शालिनी, त्रिभुवन विख्याता॥ जय सरस्वती माता॥"], en:["Jai Saraswati Mata, Maiya Jai Saraswati Mata.","Sadgun vaibhav shaalini, Tribhuvan vikhyaata. Jai Saraswati Mata."]},
+    {hi:["चन्द्रवदनि पद्मासिनि, द्युति मंगलकारी।","सोहे शुभ हंस सवारी, अतुल तेजधारी॥ जय सरस्वती माता॥"], en:["Chandravadani Padmaasini, dyuti mangalkaari.","Sohe shubh hans savaari, atul tejdhaari. Jai Saraswati Mata."]},
+    {hi:["बाएं कर में वीणा, दाएं कर माला।","शीश मुकुट मणि सोहे, गल मोतियन माला॥ जय सरस्वती माता॥"], en:["Baayein kar mein veena, daayein kar maala.","Sheesh mukut mani sohe, gal motiyan maala. Jai Saraswati Mata."]},
+    {hi:["देवी शरण जो आए, उनका उद्धार किया।","पैठी मंथरा दासी, रावण संहार किया॥ जय सरस्वती माता॥"], en:["Devi sharan jo aaye, unka uddhaar kiya.","Paithi Manthara daasi, Raavan sanhaar kiya. Jai Saraswati Mata."]},
+    {hi:["विद्या दान प्रदायिनि, ज्ञान प्रकाश भरो।","मोह अज्ञान तिमिर का, जग से नाश करो॥ जय सरस्वती माता॥"], en:["Vidya daan pradaayini, gyaan prakaash bharo.","Moh agyaan timir ka, jag se naash karo. Jai Saraswati Mata."]},
+    {hi:["धूप दीप फल मेवा, माँ स्वीकार करो।","ज्ञानचक्षु दे माता, जग निस्तार करो॥ जय सरस्वती माता॥"], en:["Dhoop deep phal meva, Maa sveekaar karo.","Gyaanchakshu de Mata, jag nistaar karo. Jai Saraswati Mata."]},
+    {hi:["माँ सरस्वती की आरती, जो कोई जन गावै।","हितकारी सुखकारी, ज्ञान भक्ति पावै॥ जय सरस्वती माता॥"], en:["Maa Saraswati ki aarti, jo koi jan gaavai.","Hitkaari sukhkaari, gyaan bhakti paavai. Jai Saraswati Mata."]}
+  ]
+});
+
+/* ============ 7. RAM AARTI ============ */
+DATA.push({
+  id:"ram", dev:"🏹", hiTitle:"श्री राम आरती", enTitle:"RAM AARTI — Aarti Kije Ramchandra Ji Ki",
+  tag:"Ram Navami • Diwali",
+  when:"Ram Navami, Dussehra aur Diwali par Shri Ram ki ye paramparik aarti gaayi jaati hai.",
+  verses:[
+    {r:1, hi:["आरती कीजै रामचन्द्र जी की, हरि-हरि दुष्ट दलन सीतापति जी की॥"], en:["Aarti keejai Ramchandra ji ki, Hari-Hari dusht dalan Seetapati ji ki."]},
+    {hi:["पहली आरती पुष्पन की माला, काली नाग नाथ लाए गोपाला॥"], en:["Pehli aarti pushpan ki maala, Kaali Naag naath laaye Gopaala."]},
+    {r:1, hi:["आरती कीजै रामचन्द्र जी की, हरि-हरि दुष्ट दलन सीतापति जी की॥"], en:["Aarti keejai Ramchandra ji ki, Hari-Hari dusht dalan Seetapati ji ki."]},
+    {hi:["दूसरी आरती देवकी नन्दन, भक्त उबारण कंस निकन्दन॥"], en:["Doosri aarti Devki Nandan, bhakt ubaaran Kans nikandan."]},
+    {r:1, hi:["आरती कीजै रामचन्द्र जी की, हरि-हरि दुष्ट दलन सीतापति जी की॥"], en:["Aarti keejai Ramchandra ji ki, Hari-Hari dusht dalan Seetapati ji ki."]},
+    {hi:["तीसरी आरती त्रिभुवन मोहे, रत्न सिंहासन सीता रामजी सोहे॥"], en:["Teesri aarti Tribhuvan mohe, ratna sinhaasan Seeta Ramji sohe."]},
+    {r:1, hi:["आरती कीजै रामचन्द्र जी की, हरि-हरि दुष्ट दलन सीतापति जी की॥"], en:["Aarti keejai Ramchandra ji ki, Hari-Hari dusht dalan Seetapati ji ki."]},
+    {hi:["चौथी आरती चहुँ युग पूजा, देव दानव आस कहे न दूजा॥"], en:["Chauthi aarti chahun yug pooja, dev daanav aas kahe na dooja."]},
+    {r:1, hi:["आरती कीजै रामचन्द्र जी की, हरि-हरि दुष्ट दलन सीतापति जी की॥"], en:["Aarti keejai Ramchandra ji ki, Hari-Hari dusht dalan Seetapati ji ki."]},
+    {hi:["पाँचवीं आरती जगमग जोती, जगमग ज्योति सीतापति जी की॥"], en:["Paanchvi aarti jagmag joti, jagmag jyoti Seetapati ji ki."]},
+    {r:1, hi:["आरती कीजै रामचन्द्र जी की, हरि-हरि दुष्ट दलन सीतापति जी की॥"], en:["Aarti keejai Ramchandra ji ki, Hari-Hari dusht dalan Seetapati ji ki."]}
+  ]
+});
+
+/* ============ 8. KRISHNA AARTI ============ */
+DATA.push({
+  id:"krishna", dev:"🦚", hiTitle:"श्री कृष्ण आरती", enTitle:"KRISHNA AARTI — Aarti Kunj Bihari Ki",
+  tag:"Janmashtami • रोज़ शाम",
+  when:"Janmashtami par aur roz shaam ki puja me Shri Krishna ki ye madhur aarti gaayi jaati hai.",
+  verses:[
+    {r:1, hi:["आरती कुंजबिहारी की, श्री गिरिधर कृष्ण मुरारी की॥"], en:["Aarti Kunj Bihaari ki, Shri Giridhar Krishna Muraari ki."]},
+    {hi:["गले में बैजंती माला, बजावै मुरली मधुर बाला।","श्रवण में कुण्डल झलकाला, नंद के आनंद नंदलाला॥"], en:["Gale mein Baijanti maala, bajaavai murli madhur baala.","Shravan mein kundal jhalkaala, Nand ke aanand Nandlaala."]},
+    {r:1, hi:["आरती कुंजबिहारी की, श्री गिरिधर कृष्ण मुरारी की॥"], en:["Aarti Kunj Bihaari ki, Shri Giridhar Krishna Muraari ki."]},
+    {hi:["गगन सम अंग कांति काली, राधिका चमक रही आली।","लतन में ठाढ़े बनमाली, भ्रमर सी अलक, कस्तूरी तिलक, चन्द्र सी झलक,","ललित छवि श्यामा प्यारी की॥"], en:["Gagan sam ang kaanti kaali, Radhika chamak rahi aali.","Latan mein thaadhe Banmaali, bhramar si alak, kastoori tilak, chandra si jhalak,","Lalit chhavi Shyama pyaari ki."]},
+    {r:1, hi:["आरती कुंजबिहारी की, श्री गिरिधर कृष्ण मुरारी की॥"], en:["Aarti Kunj Bihaari ki, Shri Giridhar Krishna Muraari ki."]},
+    {hi:["कनकमय मोर मुकुट बिलसै, देवता दर्शन को तरसें।","गगन से सुमन रासि बरसै, बजे मुरचंग, मधुर मिरदंग, ग्वालिन संग,","अतुल रति गोप कुमारी की॥"], en:["Kanakmay mor mukut bilsai, devta darshan ko tarsein.","Gagan se suman raasi barsai, baje murchang, madhur mirdang, gwaalin sang,","Atul rati Gop Kumaari ki."]},
+    {r:1, hi:["आरती कुंजबिहारी की, श्री गिरिधर कृष्ण मुरारी की॥"], en:["Aarti Kunj Bihaari ki, Shri Giridhar Krishna Muraari ki."]},
+    {hi:["जहाँ से प्रगट भई गंगा, सकल मल हारिणि श्री गंगा।","स्मरण से होत मोह भंगा, बसी शिव सीस, जटा के बीच, हरै अघ कीच,","चरन छवि श्रीबनवारी की॥"], en:["Jahaan se pragat bhai Ganga, sakal mal haarini Shri Ganga.","Smaran se hot moh bhanga, basi Shiv sees, jata ke beech, harai agh keech,","Charan chhavi Shri Banvaari ki."]},
+    {r:1, hi:["आरती कुंजबिहारी की, श्री गिरिधर कृष्ण मुरारी की॥"], en:["Aarti Kunj Bihaari ki, Shri Giridhar Krishna Muraari ki."]},
+    {hi:["चमकती उज्ज्वल तट रेनू, बज रही वृंदावन बेनू।","चहुँ दिसि गोपि ग्वाल धेनू, हँसत मृदु मंद, चाँदनी चंद, कटत भव फंद,","टेर सुन दीन दुखारी की॥"], en:["Chamakti ujjwal tat renu, baj rahi Vrindaavan benu.","Chahun disi Gopi Gwaal dhenu, hansat mridu mand, chaandni chand, katat bhav phand,","Ter sun deen dukhaari ki."]},
+    {r:1, hi:["आरती कुंजबिहारी की, श्री गिरिधर कृष्ण मुरारी की॥"], en:["Aarti Kunj Bihaari ki, Shri Giridhar Krishna Muraari ki."]}
+  ]
+});
+
+/* ============ 9. HANUMAN CHALISA (Goswami Tulsidas) ============ */
+DATA.push({
+  id:"chalisa", dev:"📿", hiTitle:"श्री हनुमान चालीसा", enTitle:"HANUMAN CHALISA — Goswami Tulsidas",
+  tag:"40 चौपाई • मंगलवार विशेष",
+  when:"Goswami Tulsidas ji dwara rachit — 2 dohe, 40 chaupai aur ant me 1 doha. Mangalvar ko poora paath karna sabse prachalit hai; roz padhne wale bhi bahut hain.",
+  verses:[
+    {hi:["॥ दोहा ॥","श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।","बरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥"], en:["|| Doha ||","Shri Guru charan saroj raj, nij manu mukuru sudhaari.","Barnaun Raghubar bimal jasu, jo daayaku phal chaari."]},
+    {hi:["बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।","बल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार॥"], en:["Buddhiheen tanu jaanike, sumiraun Pavan-Kumaar.","Bal budhi bidya dehu mohin, harahu kales bikaar."]},
+    {hi:["॥ चौपाई ॥"], en:["|| Chaupai ||"]},
+    {hi:["जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥","रामदूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥"], en:["Jai Hanuman gyaan gun saagar. Jai Kapees tihun lok ujaagar.","Ramdoot atulit bal dhaama. Anjani-putra Pavansut naama."]},
+    {hi:["महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥","कंचन बरन बिराज सुबेसा। कानन कुण्डल कुंचित केसा॥"], en:["Mahaabeer bikram Bajrangi. Kumati nivaar sumati ke sangi.","Kanchan baran biraaj subesa. Kaanan kundal kunchit kesa."]},
+    {hi:["हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै॥","संकर सुवन केसरीनन्दन। तेज प्रताप महा जग बन्दन॥"], en:["Haath bajra au dhvaja biraajai. Kaandhe moonj janeu saajai.","Sankar suvan KesariNandan. Tej prataap maha jag bandan."]},
+    {hi:["विद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥","प्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥"], en:["Vidyaavaan guni ati chaatur. Ram kaaj karibe ko aatur.","Prabhu charitra sunibe ko rasiya. Ram Lakhan Seeta man basiya."]},
+    {hi:["सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥","भीम रूप धरि असुर सँहारे। रामचन्द्र के काज सँवारे॥"], en:["Sookshm roop dhari Siyahi dikhaava. Bikat roop dhari Lank jaraava.","Bheem roop dhari asur sanhaare. Ramchandra ke kaaj sanvaare."]},
+    {hi:["लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥","रघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥"], en:["Laay sajeevan Lakhan jiyaaye. Shri Raghubir harashi ur laaye.","Raghupati keenhi bahut badaai. Tum mam priya Bharatahi sam bhaai."]},
+    {hi:["सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कण्ठ लगावैं॥","सनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥"], en:["Sahas badan tumhro jas gaavain. As kahi Shripati kanth lagaavain.","Sanakaadik Brahmaadi Muneesa. Naarad Saarad sahit Aheesa."]},
+    {hi:["जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥","तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥"], en:["Jam Kuber Digpaal jahaan te. Kabi kobid kahi sake kahaan te.","Tum upkaar Sugreevahi keenha. Ram milaay raaj pad deenha."]},
+    {hi:["तुम्हरो मन्त्र बिभीषन माना। लंकेश्वर भए सब जग जाना॥","जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥"], en:["Tumhro mantra Bibheeshan maana. Lankeshvar bhaye sab jag jaana.","Jug sahasra jojan par Bhaanu. Leelyo taahi madhur phal jaanu."]},
+    {hi:["प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥","दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥"], en:["Prabhu mudrika meli mukh maaheen. Jaladhi laanghi gaye acharaj naaheen.","Durgam kaaj jagat ke jete. Sugam anugrah tumhre tete."]},
+    {hi:["राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥","सब सुख लहै तुम्हारी सरना। तुम रक्षक काहू को डर ना॥"], en:["Ram duaare tum rakhvaare. Hot na aagya binu paisaare.","Sab sukh lahai tumhaari sarna. Tum rakshak kaahu ko dar na."]},
+    {hi:["आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥","भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥"], en:["Aapan tej samhaaro aapai. Teenon lok haank ten kaanpai.","Bhoot pisaach nikat nahin aavai. Mahaabeer jab naam sunaavai."]},
+    {hi:["नासै रोग हरै सब पीरा। जपत निरन्तर हनुमत बीरा॥","संकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥"], en:["Naasai rog harai sab peera. Japat nirantar Hanumat beera.","Sankat ten Hanuman chhudaavai. Man kram bachan dhyaan jo laavai."]},
+    {hi:["सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा॥","और मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥"], en:["Sab par Ram tapasvi raaja. Tin ke kaaj sakal tum saaja.","Aur manorath jo koi laavai. Soi amit jeevan phal paavai."]},
+    {hi:["चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥","साधु-सन्त के तुम रखवारे। असुर निकन्दन राम दुलारे॥"], en:["Chaaron jug partaap tumhaara. Hai parsiddh jagat ujiyaara.","Saadhu-sant ke tum rakhvaare. Asur nikandan Ram dulaare."]},
+    {hi:["अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥","राम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥"], en:["Asht siddhi nau nidhi ke daata. As bar deen Jaanaki Mata.","Ram rasaayan tumhre paasa. Sada raho Raghupati ke daasa."]},
+    {hi:["तुम्हरे भजन राम को पावै। जनम-जनम के दुख बिसरावै॥","अन्तकाल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥"], en:["Tumhre bhajan Ram ko paavai. Janam-janam ke dukh bisraavai.","Antkaal Raghubar pur jaai. Jahaan janma Hari-bhakt kahaai."]},
+    {hi:["और देवता चित्त न धरई। हनुमत सेइ सर्ब सुख करई॥","संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥"], en:["Aur Devta chitt na dharai. Hanumat sei sarb sukh karai.","Sankat katai mitai sab peera. Jo sumirai Hanumat Balbeera."]},
+    {hi:["जै जै जै हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥","जो सत बार पाठ कर कोई। छूटहि बन्दि महा सुख होई॥"], en:["Jai Jai Jai Hanuman Gosaai. Kripa karahu Gurudev ki naai.","Jo sat baar paath kar koi. Chhootahi bandi maha sukh hoi."]},
+    {hi:["जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥","तुलसीदास सदा हरि चेरा। कीजै नाथ हृदय मँह डेरा॥"], en:["Jo yah padhai Hanuman Chalisa. Hoy siddhi saakhi Gaureesa.","Tulsidas sada Hari chera. Keejai Naath hriday manh dera."]},
+    {hi:["॥ दोहा ॥","पवनतनय संकट हरन, मंगल मूरति रूप।","राम लखन सीता सहित, हृदय बसहु सुर भूप॥"], en:["|| Doha ||","Pavantanay sankat haran, mangal moorati roop.","Ram Lakhan Seeta sahit, hriday basahu sur bhoop."]}
+  ]
+});
+
+/* ============ RENDER + CONTROLS ============ */
+var grid = document.getElementById("grid");
+var reader = document.getElementById("reader");
+var noRes = document.getElementById("noRes");
+var current = "ganesh";
+var fontSize = 20;
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function buildGrid(){
+  grid.innerHTML = DATA.map(function(d){
+    return '<button type="button" class="pick" data-id="'+d.id+'" aria-pressed="'+(d.id===current)+'" data-search="'+esc((d.hiTitle+" "+d.enTitle+" "+d.tag).toLowerCase())+'">'
+      + '<span class="dev" aria-hidden="true">'+d.dev+'</span>'
+      + '<span class="nm-hi">'+esc(d.hiTitle)+'</span>'
+      + '<span class="nm-en">'+esc(d.enTitle)+'</span>'
+      + '<span class="tag">'+esc(d.tag)+'</span></button>';
+  }).join("");
+  var btns = grid.querySelectorAll(".pick");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      current = this.getAttribute("data-id");
+      var all = grid.querySelectorAll(".pick");
+      for (var j=0;j<all.length;j++) all[j].setAttribute("aria-pressed", all[j].getAttribute("data-id")===current ? "true":"false");
+      render();
+      reader.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  }
+}
+
+function render(){
+  var d = null;
+  for (var i=0;i<DATA.length;i++) if (DATA[i].id===current) d = DATA[i];
+  if (!d) return;
+  var html = '<div class="reader-head"><div class="dev" aria-hidden="true">'+d.dev+'</div>'
+    + '<h2>'+esc(d.hiTitle)+'</h2><div class="en-title">'+esc(d.enTitle)+'</div>'
+    + '<p class="when">'+esc(d.when)+'</p></div>';
+  d.verses.forEach(function(v){
+    html += '<div class="verse">';
+    if (v.r) html += '<span class="refrain">♪ दोहराएँ / REFRAIN</span>';
+    html += '<div class="hi">'+v.hi.map(esc).join("<br>")+'</div>';
+    html += '<div class="en">'+v.en.map(esc).join("<br>")+'</div>';
+    html += '</div>';
+  });
+  html += '<div class="endmark">॥ इति ॥</div>';
+  html += '<div class="reader-actions"><button type="button" class="btn" onclick="window.print()">🖨️ Is Aarti ko Print karein</button>'
+    + '<button type="button" class="btn ghost" id="nextBtn">Agli Aarti →</button></div>';
+  reader.innerHTML = html;
+  var nb = document.getElementById("nextBtn");
+  if (nb) nb.addEventListener("click", function(){
+    var idx = 0;
+    for (var i=0;i<DATA.length;i++) if (DATA[i].id===current) idx = i;
+    var nxt = DATA[(idx+1) % DATA.length];
+    current = nxt.id;
+    var all = grid.querySelectorAll(".pick");
+    for (var j=0;j<all.length;j++) all[j].setAttribute("aria-pressed", all[j].getAttribute("data-id")===current ? "true":"false");
+    render();
+    reader.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
+
+/* Script mode toggle */
+var segBtns = document.querySelectorAll(".seg button");
+segBtns.forEach(function(b){
+  b.addEventListener("click", function(){
+    segBtns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    var m = b.getAttribute("data-mode");
+    reader.classList.remove("mode-both","mode-hi","mode-en");
+    reader.classList.add(m==="hi" ? "mode-hi" : (m==="en" ? "mode-en" : "mode-both"));
+  });
+});
+
+/* Font size */
+var fsOut = document.getElementById("fsOut");
+function applyFs(){
+  document.documentElement.style.setProperty("--lyric-size", fontSize + "px");
+  fsOut.textContent = fontSize + "px";
+}
+document.getElementById("fsUp").addEventListener("click", function(){ if (fontSize < 30){ fontSize += 2; applyFs(); } });
+document.getElementById("fsDown").addEventListener("click", function(){ if (fontSize > 14){ fontSize -= 2; applyFs(); } });
+
+/* Print */
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+
+/* Search filter */
+document.getElementById("q").addEventListener("input", function(){
+  var q = this.value.trim().toLowerCase();
+  var visible = 0;
+  var btns = grid.querySelectorAll(".pick");
+  btns.forEach(function(b){
+    var hit = !q || b.getAttribute("data-search").indexOf(q) !== -1;
+    b.classList.toggle("hide", !hit);
+    if (hit) visible++;
+  });
+  noRes.classList.toggle("show", visible === 0);
+});
+
+buildGrid();
+render();
+applyFs();
+</script>
+<!-- Gmail signup — Good Morning Kids email list (email-link verified) -->
+<section id="gmk-email-signup" style="max-width:640px;margin:28px auto 0;padding:20px 16px;text-align:center;border-top:2px dashed #f0c040;">
+<h3 style="margin:0 0 6px;font-size:18px;">Apna Gmail daalo — verify karo, naye free tools aur updates ki khabar pao</h3>
+<p style="margin:0 0 12px;color:#666;font-size:14px;">Hum aapke Gmail par ek verification link bhejenge. Link par click karte hi aapka email save ho jayega. Koi spam nahi.</p>
+<form id="gmkEmailForm" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+<input id="gmkEmailInput" type="email" required placeholder="aapka@gmail.com" style="flex:1;min-width:220px;max-width:320px;padding:10px 12px;font-size:15px;border:1px solid #ccc;border-radius:8px;" />
+<button type="submit" style="padding:10px 18px;font-size:15px;background:#f59e0b;color:#fff;border:none;border-radius:8px;cursor:pointer;">Verification Link Bhejo</button>
+</form>
+<p id="gmkEmailMsg" style="margin:10px 0 0;font-size:14px;min-height:20px;"></p>
+</section>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+var TOOL_NAME = "aarti-chalisa-lyrics";
+var TOOL_URL = "https://abcd842323-spec.github.io/aarti-chalisa-lyrics/";
+var form = document.getElementById("gmkEmailForm");
+var input = document.getElementById("gmkEmailInput");
+var msg = document.getElementById("gmkEmailMsg");
+var fbDb = null;
+function show(color, text){ msg.style.color = color; msg.textContent = text; }
+function initFb(){
+if (typeof firebase === "undefined") return false;
+if (!firebase.apps || !firebase.apps.length) {
+firebase.initializeApp({apiKey:"AIzaSyBwPT-AfPvxH3AbEJ8IMPDVFwieZfvv-yg",authDomain:"good-morning-kids-17b08.firebaseapp.com",projectId:"good-morning-kids-17b08",storageBucket:"good-morning-kids-17b08.firebasestorage.app",messagingSenderId:"805083378699",appId:"1:805083378699:web:a904d43f2cd2933aedc30e"});
+}
+fbDb = firebase.firestore();
+return true;
+}
+function handleEmailLink(){
+if (typeof firebase === "undefined") return;
+if (!firebase.auth().isSignInWithEmailLink(window.location.href)) return;
+var email = window.localStorage.getItem("gmkEmailForSignIn");
+if (!email) {
+email = window.prompt("Verification ke liye apna Gmail dobara daalo:");
+if (!email) return;
+}
+if (!initFb()) { show("#c00", "Verify nahi ho paya — internet check karke dobara try karo."); return; }
+firebase.auth().signInWithEmailLink(email, window.location.href).then(function(){
+window.localStorage.removeItem("gmkEmailForSignIn");
+return fbDb.collection("toolEmails").add({email: email.trim().toLowerCase(), tool: TOOL_NAME, verified: true, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+}).then(function(){
+show("green", "Gmail verify ho gaya, dhanyavaad! \u2713");
+if (form) form.querySelector("button").disabled = true;
+}).catch(function(){
+show("#c00", "Verification link kaam nahi kar raha — naya link mangne ke liye dobara Gmail daalo.");
+});
+}
+form.addEventListener("submit", function(e){
+e.preventDefault();
+var email = input.value.trim().toLowerCase();
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show("#c00", "Sahi Gmail daalo — jaise aapka@gmail.com"); return; }
+show("#666", "Verification link bhej rahe hain…");
+if (!initFb()) { show("#c00", "Abhi link nahi bhej paye — internet check karke dobara try karo."); return; }
+var actionCodeSettings = { url: TOOL_URL, handleCodeInApp: true };
+firebase.auth().sendSignInLinkToEmail(email, actionCodeSettings).then(function(){
+window.localStorage.setItem("gmkEmailForSignIn", email);
+show("green", "Verification link bhej diya! Apne Gmail me link kholo aur verify karo — tabhi aapka email save hoga.");
+form.querySelector("button").disabled = true;
+}).catch(function(){
+show("#c00", "Link nahi bhej paye — dobara try karo.");
+});
+});
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", handleEmailLink);
+} else {
+handleEmailLink();
+}
+})();
+</script>
+
+
+<div style="text-align:center;padding:18px 12px 28px;color:#666;font-size:14px;">By Mahesh Kumar</div>
+
+<!-- Adsterra ads (GitHub Pages site 6231775) -->
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f2aab14137246b166ffab0c2f48eb225"></script>
+<div id="container-f2aab14137246b166ffab0c2f48eb225"></div>
+<script data-cfasync="false" src="https://bauval.org/14/b26c99f8ab4002c619dc2e982f8e61aa"></script>
+</body>
+</html>
